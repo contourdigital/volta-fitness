@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volta Fitness — Hackney's Independent Gym</title>
+  <meta name="description" content="Volta Fitness is Hackney's community gym. Real training, real results. Memberships from £45/month, no joining fee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+    /* =============================================
+       TOKENS
+    ============================================= */
+    :root {
+      --ink:      #0F0F0F;
+      --ink-2:    #1A1A1A;
+      --ink-3:    #252525;
+      --ink-4:    #333333;
+      --volt:     #E8FF00;   /* electric volt yellow-green — sharper than warm yellow */
+      --volt-dim: #C4D900;
+      --smoke:    #AFAFAF;
+      --white:    #F5F5F5;
+      --red:      #FF3B30;
+
+      --display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+      --body:    'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    p { color: var(--smoke); line-height: 1.7; }
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+    /* =============================================
+       NAV
+    ============================================= */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      padding: 22px 0;
+      transition: background 0.3s, padding 0.3s, border-color 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.solid {
+      background: rgba(15,15,15,0.96);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      border-bottom-color: var(--ink-4);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 1.9rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .logo em {
+      color: var(--volt);
+      font-style: normal;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-family: var(--body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a.active { color: var(--volt); }
+    .btn-nav {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--volt);
+      color: var(--ink);
+      padding: 10px 24px;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-nav:hover { background: var(--volt-dim); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--white); display: block; transition: all 0.3s; }
+
+    @media (max-width: 800px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--ink-2); flex-direction: column; align-items: flex-start; padding: 24px 32px; gap: 20px; border-top: 1px solid var(--ink-4); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    /* Background: actual gym photo with overlay */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(15,15,15,0.96) 38%, rgba(15,15,15,0.5) 65%, rgba(15,15,15,0.3) 100%),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&auto=format&fit=crop&q=85');
+      background-size: cover;
+      background-position: center;
+    }
+    /* Volt accent band — the signature element */
+    .hero-volt-bar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--volt);
+    }
+
+    /* Oversized ghost lettering in background */
+    .hero-ghost {
+      position: absolute;
+      right: -60px;
+      bottom: -40px;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(160px, 22vw, 320px);
+      letter-spacing: -0.02em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(232, 255, 0, 0.08);
+      user-select: none;
+      pointer-events: none;
+      line-height: 0.85;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 0 60px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--volt);
+      margin-bottom: 20px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--volt);
+      flex-shrink: 0;
+    }
+
+    .hero-headline {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(72px, 11vw, 148px);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: var(--volt);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      color: rgba(245,245,245,0.65);
+      max-width: 420px;
+      margin: 28px 0 40px;
+      line-height: 1.7;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--volt);
+      color: var(--ink);
+      padding: 15px 36px;
+      transition: background 0.15s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--volt-dim); transform: translateY(-2px); }
+    .btn-ghost {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--white);
+      padding: 13px 34px;
+      border: 2px solid rgba(245,245,245,0.3);
+      transition: border-color 0.15s, color 0.15s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--white); transform: translateY(-2px); }
+
+    /* Stats bar */
+    .hero-stats {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(245,245,245,0.08);
+      padding: 28px 0;
+    }
+    .stats-row {
+      display: flex;
+      gap: 0;
+    }
+    .stat {
+      flex: 1;
+      padding: 0 32px 0 0;
+      border-right: 1px solid rgba(245,245,245,0.08);
+    }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: none; padding-right: 0; }
+    .stat-n {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--volt);
+      line-height: 1;
+    }
+    .stat-l {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-top: 4px;
+    }
+
+    /* =============================================
+       MEMBERSHIP TIERS
+    ============================================= */
+    .section { padding: 100px 0; }
+    .section-sm { padding: 64px 0; }
+
+    .label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--volt);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: var(--white);
+    }
+    .section-title em { font-style: normal; color: var(--volt); }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 52px;
+      border: 1px solid var(--ink-4);
+    }
+    .tier {
+      padding: 48px 36px;
+      border-right: 1px solid var(--ink-4);
+      position: relative;
+      transition: background 0.2s;
+    }
+    .tier:last-child { border-right: none; }
+    .tier:hover { background: var(--ink-2); }
+    .tier.featured {
+      background: var(--volt);
+      border-color: var(--volt);
+    }
+    .tier.featured:hover { background: #d8ef00; }
+    .tier-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-bottom: 24px;
+      display: block;
+    }
+    .tier.featured .tier-badge { color: rgba(15,15,15,0.6); }
+    .tier-price {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 4.5rem;
+      color: var(--white);
+      line-height: 1;
+    }
+    .tier-price sub {
+      font-size: 1.6rem;
+      vertical-align: top;
+      margin-top: 12px;
+      display: inline-block;
+    }
+    .tier.featured .tier-price { color: var(--ink); }
+    .tier-per { font-size: 0.82rem; color: var(--smoke); margin: 4px 0 28px; }
+    .tier.featured .tier-per { color: rgba(15,15,15,0.6); }
+    .tier h3 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .tier.featured h3 { color: var(--ink); }
+    .tier p { font-size: 0.88rem; color: var(--smoke); margin-bottom: 28px; }
+    .tier.featured p { color: rgba(15,15,15,0.65); }
+    .tier-features {
+      list-style: none;
+      margin-bottom: 36px;
+    }
+    .tier-features li {
+      font-size: 0.87rem;
+      color: var(--smoke);
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tier.featured .tier-features li { color: rgba(15,15,15,0.8); border-bottom-color: rgba(15,15,15,0.1); }
+    .tier-features li::before { content: '—'; color: var(--volt); font-weight: 700; flex-shrink: 0; }
+    .tier.featured .tier-features li::before { color: var(--ink); }
+    .btn-tier {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 0;
+      transition: all 0.15s;
+    }
+    .btn-tier-outline {
+      border: 2px solid var(--ink-4);
+      color: var(--white);
+    }
+    .btn-tier-outline:hover { border-color: var(--volt); color: var(--volt); }
+    .tier.featured .btn-tier-outline {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: transparent;
+    }
+    .tier.featured .btn-tier-outline:hover { background: var(--ink); color: var(--volt); }
+
+    /* =============================================
+       CLASSES SNAPSHOT
+    ============================================= */
+    .classes-strip {
+      background: var(--ink-2);
+      border-top: 1px solid var(--ink-4);
+      border-bottom: 1px solid var(--ink-4);
+    }
+    .classes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .btn-link {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--volt);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap 0.2s;
+    }
+    .btn-link:hover { gap: 14px; }
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--ink-4);
+    }
+    .class-card {
+      background: var(--ink);
+      padding: 24px 20px;
+      transition: background 0.15s;
+    }
+    .class-card:hover { background: var(--ink-3); }
+    .class-time {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--volt);
+      line-height: 1;
+    }
+    .class-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--white);
+      margin: 8px 0 4px;
+    }
+    .class-meta { font-size: 0.75rem; color: var(--smoke); }
+    .class-spaces {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+    .spaces-ok { color: #30D158; }
+    .spaces-low { color: var(--volt); }
+    .spaces-full { color: var(--red); }
+
+    /* =============================================
+       WHY VOLTA
+    ============================================= */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-img {
+      position: relative;
+      aspect-ratio: 3/4;
+      background: var(--ink-3);
+      overflow: hidden;
+    }
+    .why-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    /* Fallback if image fails */
+    .why-img-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 8rem;
+      color: var(--ink-4);
+      user-select: none;
+    }
+    .why-badge {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: var(--volt);
+      color: var(--ink);
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .why-badge strong {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 2.4rem;
+      display: block;
+      line-height: 1;
+    }
+    .why-badge span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .why-points { margin-top: 40px; }
+    .why-point {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--ink-4);
+      display: flex;
+      gap: 20px;
+    }
+    .why-point:first-child { border-top: 1px solid var(--ink-4); }
+    .wp-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--ink-3);
+      border: 1px solid var(--ink-4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .why-point:hover .wp-icon { background: var(--volt); border-color: var(--volt); }
+    .wp-text h4 {
+      font-family: var(--body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .wp-text p { font-size: 0.87rem; }
+
+    /* =============================================
+       CTA BAND
+    ============================================= */
+    .cta-band {
+      background: var(--volt);
+      padding: 80px 0;
+    }
+    .cta-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .cta-band h2 {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 0.95;
+    }
+    .cta-band p { color: rgba(15,15,15,0.65); max-width: 380px; margin-top: 10px; }
+    .btn-dark {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--volt);
+      padding: 16px 44px;
+      transition: background 0.15s;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .btn-dark:hover { background: #1A1A1A; }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: #080808;
+      padding: 64px 0 28px;
+      border-top: 1px solid var(--ink-4);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--ink-4);
+      margin-bottom: 24px;
+    }
+    .footer-logo {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .footer-logo em { font-style: normal; color: var(--volt); }
+    .footer-desc { font-size: 0.87rem; max-width: 240px; }
+    .footer-col h5 {
+      font-family: var(--display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.87rem;
+      color: var(--smoke);
+      margin-bottom: 10px;
+      transition: color 0.15s;
+    }
+    .footer-col a:hover { color: var(--volt); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: var(--ink-4); }
+    .footer-bottom a { color: var(--smoke); transition: color 0.15s; }
+    .footer-bottom a:hover { color: var(--volt); }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 900px) {
+      .tiers { grid-template-columns: 1fr; }
+      .tier { border-right: none; border-bottom: 1px solid var(--ink-4); }
+      .tier.featured { border-color: var(--volt); }
+      .classes-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-img { aspect-ratio: 16/9; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-row { flex-wrap: wrap; }
+      .stat { flex: 0 0 50%; border-right: none; padding: 0 0 20px 0; }
+    }
+    @media (max-width: 540px) {
+      .classes-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-headline { font-size: clamp(58px, 15vw, 72px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <nav id="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">VOLT<em>A</em></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="classes.html">Classes</a>
+        <a href="personal-training.html">Personal Training</a>
+        <a href="contact.html">Contact</a>
+        <a href="memberships.html" class="btn-nav">Join Now</a>
+      </div>
+      <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-volt-bar"></div>
+    <div class="hero-ghost" aria-hidden="true">VOLTA</div>
+
+    <div class="container hero-content">
+      <div class="eyebrow">Hackney's Independent Gym</div>
+      <h1 class="hero-headline">
+        TRAIN<br>
+        <em>HARDER.</em><br>
+        BELONG<br>
+        HERE.
+      </h1>
+      <p class="hero-sub">Not a chain. Not a postcode. A real community of people who show up. Memberships from £45/month — no joining fee, no contracts.</p>
+      <div class="hero-ctas">
+        <a href="memberships.html" class="btn-primary">View Memberships</a>
+        <a href="classes.html" class="btn-ghost">See Classes</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="container">
+        <div class="stats-row">
+          <div class="stat"><div class="stat-n">180+</div><div class="stat-l">Active Members</div></div>
+          <div class="stat"><div class="stat-n">3</div><div class="stat-l">Membership Tiers</div></div>
+          <div class="stat"><div class="stat-n">13</div><div class="stat-l">Classes Weekly</div></div>
+          <div class="stat"><div class="stat-n">4</div><div class="stat-l">Expert Coaches</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MEMBERSHIPS ===================== -->
+  <section class="section">
+    <div class="container">
+      <span class="label">Pricing</span>
+      <h2 class="section-title">PICK YOUR<br><em>PLAN</em></h2>
+      <p style="max-width:480px; margin-top:16px;">No joining fee. Rolling monthly contracts. We'd rather earn your loyalty than trap it.</p>
+      <div class="tiers">
+
+        <div class="tier">
+          <span class="tier-badge">Basic</span>
+          <div class="tier-price"><sub>£</sub>45</div>
+          <div class="tier-per">per month · cancel anytime</div>
+          <h3>Floor Access</h3>
+          <p>Everything you need for a solid independent training routine.</p>
+          <ul class="tier-features">
+            <li>Full gym floor access</li>
+            <li>Free weights & machines</li>
+            <li>Cardio equipment</li>
+            <li>Lockers & showers</li>
+            <li>Member app</li>
+          </ul>
+          <a href="memberships.html" class="btn-tier btn-tier-outline">Get Started</a>
+        </div>
+
+        <div class="tier featured">
+          <span class="tier-badge">⚡ Most Popular — Standard</span>
+          <div class="tier-price"><sub>£</sub>55</div>
+          <div class="tier-per">per month · cancel anytime</div>
+          <h3>Gym + Classes</h3>
+          <p>Floor access plus unlimited classes. The full Volta experience.</p>
+          <ul class="tier-features">
+            <li>Everything in Basic</li>
+            <li>Unlimited class bookings</li>
+            <li>HIIT · Cycling · Yoga</li>
+            <li>Priority booking window</li>
+            <li>Saturday bootcamp</li>
+          </ul>
+          <a href="memberships.html" class="btn-tier btn-tier-outline">Get Started</a>
+        </div>
+
+        <div class="tier">
+          <span class="tier-badge">Premium</span>
+          <div class="tier-price"><sub>£</sub>75</div>
+          <div class="tier-per">per month · cancel anytime</div>
+          <h3>+ Personal Training</h3>
+          <p>Standard membership plus a monthly one-to-one PT session.</p>
+          <ul class="tier-features">
+            <li>Everything in Standard</li>
+            <li>1x PT session / month</li>
+            <li>Personal programme design</li>
+            <li>Body composition tracking</li>
+            <li>Nutrition guidance</li>
+          </ul>
+          <a href="memberships.html" class="btn-tier btn-tier-outline">Get Started</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLASSES STRIP ===================== -->
+  <section class="section-sm classes-strip">
+    <div class="container">
+      <div class="classes-header">
+        <div>
+          <span class="label">On today</span>
+          <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem);">TODAY'S <em>CLASSES</em></h2>
+        </div>
+        <a href="classes.html" class="btn-link">Full Timetable →</a>
+      </div>
+      <div class="classes-grid">
+        <div class="class-card">
+          <div class="class-time">06:30</div>
+          <div class="class-name">Morning HIIT</div>
+          <div class="class-meta">45 min · All levels</div>
+          <div class="class-spaces spaces-ok">● Available</div>
+        </div>
+        <div class="class-card">
+          <div class="class-time">09:00</div>
+          <div class="class-name">Yoga Flow</div>
+          <div class="class-meta">60 min · All levels</div>
+          <div class="class-spaces spaces-low">● 3 left</div>
+        </div>
+        <div class="class-card">
+          <div class="class-time">12:15</div>
+          <div class="class-name">Lunchtime Ride</div>
+          <div class="class-meta">45 min · All levels</div>
+          <div class="class-spaces spaces-ok">● Available</div>
+        </div>
+        <div class="class-card">
+          <div class="class-time">18:00</div>
+          <div class="class-name">Evening HIIT</div>
+          <div class="class-meta">45 min · All levels</div>
+          <div class="class-spaces spaces-low">● 2 left</div>
+        </div>
+        <div class="class-card">
+          <div class="class-time">19:15</div>
+          <div class="class-name">Power Cycling</div>
+          <div class="class-meta">50 min · All levels</div>
+          <div class="class-spaces spaces-ok">● Available</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY VOLTA ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="why-grid">
+
+        <div class="why-img">
+          <div class="why-img-fallback" aria-hidden="true">V</div>
+          <img
+            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=900&auto=format&fit=crop&q=85"
+            alt="Volta Fitness training floor"
+            loading="lazy"
+            onerror="this.style.display='none'"
+          />
+          <div class="why-badge">
+            <strong>2+</strong>
+            <span>Years in<br>Hackney</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="label">Why Volta</span>
+          <h2 class="section-title">A GYM THAT<br>KNOWS YOUR<br><em>NAME.</em></h2>
+          <p style="margin-top: 20px; max-width: 420px;">We opened Volta because chain gyms treat you like a direct debit. Here, the staff know who you are, the PTs remember where you left off, and the regulars nod hello.</p>
+          <div class="why-points">
+            <div class="why-point">
+              <div class="wp-icon">🚫</div>
+              <div class="wp-text">
+                <h4>No contracts, no guilt</h4>
+                <p>Rolling monthly membership. Leave when you want. We earn your loyalty — we don't manufacture it.</p>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="wp-icon">🏋️</div>
+              <div class="wp-text">
+                <h4>Real kit, properly maintained</h4>
+                <p>No broken treadmills gathering dust. We invest in equipment that works and replace it when it doesn't.</p>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="wp-icon">🤝</div>
+              <div class="wp-text">
+                <h4>Community, not competition</h4>
+                <p>People come here to improve themselves, not intimidate anyone. All levels, all shapes, genuinely welcome.</p>
+              </div>
+            </div>
+          </div>
+          <a href="memberships.html" class="btn-primary" style="margin-top: 36px; display: inline-block;">Join From £45/month</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA BAND ===================== -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h2>READY TO<br>START?</h2>
+          <p>No joining fee this month. Join before the end of January and get £10 off your first month on any tier.</p>
+        </div>
+        <a href="memberships.html" class="btn-dark">Join Volta Today</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">VOLT<em>A</em></div>
+          <p class="footer-desc">Hackney's independent community gym. Real training, real people, real results.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="memberships.html">Memberships</a>
+          <a href="classes.html">Classes</a>
+          <a href="personal-training.html">Personal Training</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Hours</h5>
+          <a>Mon–Fri: 6am – 10pm</a>
+          <a>Saturday: 7am – 8pm</a>
+          <a>Sunday: 8am – 6pm</a>
+        </div>
+        <div class="footer-col">
+          <h5>Find Us</h5>
+          <a>14 Mare Street</a>
+          <a>Hackney, London E8 4RP</a>
+          <a href="tel:02012345678">020 1234 5678</a>
+          <a href="mailto:hello@voltafitness.co.uk">hello@voltafitness.co.uk</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Volta Fitness Ltd. All rights reserved.</p>
+        <p>Website by <a href="https://contourdigital.co.uk">Contour Digital</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('solid', window.scrollY > 40);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>

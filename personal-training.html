@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Training — Volta Fitness</title>
+  <meta name="description" content="Expert personal training at Volta Fitness Hackney. Four specialist coaches. First consultation free." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+    :root {
+      --ink:#0F0F0F; --ink-2:#1A1A1A; --ink-3:#252525; --ink-4:#333333;
+      --volt:#E8FF00; --volt-dim:#C4D900; --smoke:#AFAFAF; --white:#F5F5F5;
+      --display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+      --body:'DM Sans',system-ui,-apple-system,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--ink);color:var(--white);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    p{color:var(--smoke);line-height:1.7;}
+    .container{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+    /* NAV */
+    nav{position:fixed;inset:0 0 auto 0;z-index:200;padding:14px 0;background:rgba(15,15,15,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--ink-4);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:var(--display);font-weight:900;font-size:1.9rem;letter-spacing:0.04em;line-height:1;}
+    .logo em{color:var(--volt);font-style:normal;}
+    .nav-links{display:flex;align-items:center;gap:36px;}
+    .nav-links a{font-family:var(--body);font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--smoke);transition:color 0.15s;}
+    .nav-links a:hover{color:var(--white);}
+    .nav-links a.active{color:var(--volt);}
+    .btn-nav{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;background:var(--volt);color:var(--ink);padding:10px 24px;transition:background 0.15s;}
+    .btn-nav:hover{background:var(--volt-dim);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+    .hamburger span{width:22px;height:2px;background:var(--white);display:block;}
+    @media(max-width:800px){
+      .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink-2);flex-direction:column;align-items:flex-start;padding:24px 32px;gap:20px;border-top:1px solid var(--ink-4);}
+      .nav-links.open{display:flex;}
+      .hamburger{display:flex;}
+    }
+
+    .page-hero{padding:130px 0 72px;border-bottom:1px solid var(--ink-4);background:linear-gradient(160deg,var(--ink-2) 0%,var(--ink) 60%);position:relative;overflow:hidden;}
+    .page-hero-ghost{position:absolute;right:-20px;bottom:-60px;font-family:var(--display);font-weight:900;font-size:clamp(120px,18vw,260px);color:transparent;-webkit-text-stroke:1px rgba(232,255,0,0.06);user-select:none;pointer-events:none;line-height:1;}
+    .label{font-size:0.68rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:var(--volt);display:block;margin-bottom:10px;}
+    .page-title{font-family:var(--display);font-weight:900;font-size:clamp(3rem,7vw,6rem);text-transform:uppercase;line-height:0.92;color:var(--white);}
+    .page-title em{font-style:normal;color:var(--volt);}
+    .section{padding:100px 0;}
+    .section-title{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,5vw,4rem);text-transform:uppercase;line-height:0.95;color:var(--white);margin-top:8px;}
+    .section-title em{font-style:normal;color:var(--volt);}
+
+    /* PT GRID */
+    .pt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:52px;background:var(--ink-4);}
+    .pt-card{background:var(--ink-2);display:flex;overflow:hidden;transition:background 0.2s;}
+    .pt-card:hover{background:var(--ink-3);}
+    .pt-photo{width:160px;flex-shrink:0;overflow:hidden;position:relative;background:var(--ink-3);}
+    .pt-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform 0.4s;}
+    .pt-card:hover .pt-photo img{transform:scale(1.04);}
+    .pt-photo-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:4rem;color:var(--ink-4);}
+    .pt-info{padding:32px 28px;flex:1;}
+    .pt-name{font-family:var(--display);font-weight:900;font-size:1.8rem;color:var(--white);line-height:1;margin-bottom:4px;text-transform:uppercase;}
+    .pt-spec{font-size:0.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--volt);margin-bottom:14px;display:block;}
+    .pt-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+    .pt-tag{background:var(--ink-4);color:var(--smoke);font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 10px;}
+    .pt-qual{font-size:0.78rem;color:var(--ink-4);margin-top:14px;font-style:italic;}
+
+    /* PRICING */
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border:1px solid var(--ink-4);}
+    .price-card{padding:44px 36px;border-right:1px solid var(--ink-4);text-align:center;transition:background 0.2s;}
+    .price-card:last-child{border-right:none;}
+    .price-card:hover{background:var(--ink-2);}
+    .price-card.featured{background:var(--volt);}
+    .price-card.featured:hover{background:#d8ef00;}
+    .price-badge{font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--smoke);margin-bottom:20px;display:block;}
+    .price-card.featured .price-badge{color:rgba(15,15,15,0.6);}
+    .price-num{font-family:var(--display);font-weight:900;font-size:4rem;color:var(--white);line-height:1;}
+    .price-num sub{font-size:1.4rem;vertical-align:top;margin-top:10px;display:inline-block;}
+    .price-card.featured .price-num{color:var(--ink);}
+    .price-per{font-size:0.8rem;color:var(--smoke);margin:4px 0 20px;}
+    .price-card.featured .price-per{color:rgba(15,15,15,0.6);}
+    .price-card h3{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--white);margin-bottom:10px;}
+    .price-card.featured h3{color:var(--ink);}
+    .price-card>p{font-size:0.87rem;margin-bottom:28px;}
+    .price-card.featured>p{color:rgba(15,15,15,0.65);}
+    .btn-price{display:block;width:100%;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;padding:14px 0;transition:all 0.15s;border:2px solid var(--ink-4);color:var(--white);text-align:center;}
+    .btn-price:hover{border-color:var(--volt);color:var(--volt);}
+    .price-card.featured .btn-price{border-color:var(--ink);color:var(--ink);}
+    .price-card.featured .btn-price:hover{background:var(--ink);color:var(--volt);}
+
+    /* PROCESS */
+    .process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;border:1px solid var(--ink-4);}
+    .process-step{padding:36px 28px;border-right:1px solid var(--ink-4);transition:background 0.2s;}
+    .process-step:last-child{border-right:none;}
+    .process-step:hover{background:var(--ink-2);}
+    .step-n{font-family:var(--display);font-weight:900;font-size:3.5rem;color:var(--ink-4);line-height:1;margin-bottom:16px;transition:color 0.2s;}
+    .process-step:hover .step-n{color:var(--volt);}
+    .process-step h4{font-family:var(--body);font-weight:700;font-size:0.95rem;color:var(--white);margin-bottom:8px;}
+
+    /* FORM */
+    .consult-section{background:var(--ink-2);border-top:1px solid var(--ink-4);padding:100px 0;}
+    .consult-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .form-group{margin-bottom:18px;}
+    .form-group label{display:block;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--smoke);margin-bottom:8px;}
+    .form-group input,.form-group select,.form-group textarea{width:100%;background:var(--ink-3);border:1px solid var(--ink-4);color:var(--white);padding:13px 16px;font-family:var(--body);font-size:0.93rem;outline:none;transition:border-color 0.15s;}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--volt);}
+    .form-group select option{background:var(--ink);}
+    .form-group textarea{resize:vertical;min-height:110px;}
+    .btn-submit{width:100%;font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:0.06em;text-transform:uppercase;background:var(--volt);color:var(--ink);padding:16px;border:none;cursor:pointer;transition:background 0.15s;}
+    .btn-submit:hover{background:var(--volt-dim);}
+    .note{font-size:0.78rem;text-align:center;margin-top:12px;color:var(--smoke);}
+
+    /* FOOTER */
+    footer{background:#080808;padding:64px 0 28px;border-top:1px solid var(--ink-4);}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid var(--ink-4);margin-bottom:24px;}
+    .footer-logo{font-family:var(--display);font-weight:900;font-size:2rem;margin-bottom:12px;}
+    .footer-logo em{font-style:normal;color:var(--volt);}
+    .footer-desc{font-size:0.87rem;max-width:240px;}
+    .footer-col h5{font-family:var(--display);font-size:0.85rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--white);margin-bottom:16px;}
+    .footer-col a{display:block;font-size:0.87rem;color:var(--smoke);margin-bottom:10px;transition:color 0.15s;}
+    .footer-col a:hover{color:var(--volt);}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+    .footer-bottom p{font-size:0.78rem;color:var(--ink-4);}
+    .footer-bottom a{color:var(--smoke);transition:color 0.15s;}
+    .footer-bottom a:hover{color:var(--volt);}
+
+    @media(max-width:900px){
+      .pt-grid{grid-template-columns:1fr;}
+      .pt-card{flex-direction:column;}
+      .pt-photo{width:100%;height:220px;}
+      .pricing-grid{grid-template-columns:1fr;}
+      .price-card{border-right:none;border-bottom:1px solid var(--ink-4);}
+      .process-row{grid-template-columns:repeat(2,1fr);}
+      .process-step{border-bottom:1px solid var(--ink-4);}
+      .process-step:nth-child(2){border-right:none;}
+      .consult-grid{grid-template-columns:1fr;gap:48px;}
+      .form-row{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:540px){
+      .process-row{grid-template-columns:1fr;}
+      .process-step{border-right:none;}
+      .footer-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">VOLT<em>A</em></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="memberships.html">Memberships</a>
+        <a href="classes.html">Classes</a>
+        <a href="personal-training.html" class="active">Personal Training</a>
+        <a href="contact.html">Contact</a>
+        <a href="memberships.html" class="btn-nav">Join Now</a>
+      </div>
+      <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-ghost" aria-hidden="true">COACH</div>
+    <div class="container">
+      <span class="label">Personal Training</span>
+      <h1 class="page-title">YOUR GOAL.<br><em>OUR</em><br>OBSESSION.</h1>
+      <p style="max-width:500px;margin-top:20px;font-size:1.05rem;">Four specialist coaches with the experience to get you where you want to go. First consultation is free — no commitment required.</p>
+    </div>
+  </section>
+
+  <!-- PT PROFILES -->
+  <section class="section">
+    <div class="container">
+      <span class="label">Meet the team</span>
+      <h2 class="section-title">YOUR <em>COACHES</em></h2>
+      <div class="pt-grid">
+
+        <div class="pt-card">
+          <div class="pt-photo">
+            <div class="pt-photo-fallback" aria-hidden="true">MW</div>
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&auto=format&fit=crop&q=80" alt="Marcus Williams" onerror="this.style.display='none'" loading="lazy" />
+          </div>
+          <div class="pt-info">
+            <div class="pt-name">Marcus Williams</div>
+            <span class="pt-spec">Strength & Conditioning</span>
+            <p style="font-size:0.87rem;">Former semi-professional footballer with 8 years PT experience. Marcus builds functional strength and athletic performance through methodical, progressive programming. His sessions are genuinely hard work.</p>
+            <div class="pt-tags">
+              <span class="pt-tag">Strength</span>
+              <span class="pt-tag">Athletic Performance</span>
+              <span class="pt-tag">Injury Recovery</span>
+            </div>
+            <p class="pt-qual">Level 4 PT · UKSCA Strength & Conditioning Coach</p>
+          </div>
+        </div>
+
+        <div class="pt-card">
+          <div class="pt-photo">
+            <div class="pt-photo-fallback" aria-hidden="true">PK</div>
+            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&auto=format&fit=crop&q=80" alt="Priya Kapoor" onerror="this.style.display='none'" loading="lazy" />
+          </div>
+          <div class="pt-info">
+            <div class="pt-name">Priya Kapoor</div>
+            <span class="pt-spec">Body Composition & Nutrition</span>
+            <p style="font-size:0.87rem;">Priya integrates evidence-based nutrition coaching with her programming. She specialises in helping clients who've tried everything else finally make progress that actually sticks.</p>
+            <div class="pt-tags">
+              <span class="pt-tag">Fat Loss</span>
+              <span class="pt-tag">Nutrition</span>
+              <span class="pt-tag">Women's Fitness</span>
+            </div>
+            <p class="pt-qual">Level 4 PT · Precision Nutrition Level 2 Coach</p>
+          </div>
+        </div>
+
+        <div class="pt-card">
+          <div class="pt-photo">
+            <div class="pt-photo-fallback" aria-hidden="true">TH</div>
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&auto=format&fit=crop&q=80" alt="Tom Hargreaves" onerror="this.style.display='none'" loading="lazy" />
+          </div>
+          <div class="pt-info">
+            <div class="pt-name">Tom Hargreaves</div>
+            <span class="pt-spec">Mobility & Functional Movement</span>
+            <p style="font-size:0.87rem;">Tom rebuilt himself from chronic back pain in his late 20s. He now specialises in helping people move better — whether recovering from injury or undoing years of desk posture.</p>
+            <div class="pt-tags">
+              <span class="pt-tag">Mobility</span>
+              <span class="pt-tag">Posture</span>
+              <span class="pt-tag">Injury Rehab</span>
+            </div>
+            <p class="pt-qual">Level 3 PT · FMS Certified · Sports Massage Therapist</p>
+          </div>
+        </div>
+
+        <div class="pt-card">
+          <div class="pt-photo">
+            <div class="pt-photo-fallback" aria-hidden="true">JT</div>
+            <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=400&auto=format&fit=crop&q=80" alt="Jade Thompson" onerror="this.style.display='none'" loading="lazy" />
+          </div>
+          <div class="pt-info">
+            <div class="pt-name">Jade Thompson</div>
+            <span class="pt-spec">HIIT, Cardio & General Fitness</span>
+            <p style="font-size:0.87rem;">Jade leads Volta's HIIT classes and brings the same energy to one-to-ones. If you want to get fitter faster with someone who genuinely won't let you quit on yourself, Jade is your person.</p>
+            <div class="pt-tags">
+              <span class="pt-tag">HIIT</span>
+              <span class="pt-tag">Cardio</span>
+              <span class="pt-tag">General Fitness</span>
+            </div>
+            <p class="pt-qual">Level 3 PT · Advanced Fitness Instructor · First Aid</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <span class="label">Pricing</span>
+      <h2 class="section-title">STRAIGHT-<br><em>FORWARD</em> RATES.</h2>
+      <p style="max-width:500px;margin-top:16px;">All sessions are 50 minutes. Blocks don't expire. Premium members get one session per month included already.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <span class="price-badge">Pay As You Go</span>
+          <div class="price-num"><sub>£</sub>65</div>
+          <div class="price-per">per session</div>
+          <h3>Single Session</h3>
+          <p>No commitment. Good if you're getting started or want occasional coaching alongside your own training.</p>
+          <a href="#consult" class="btn-price">Book a Session</a>
+        </div>
+        <div class="price-card featured">
+          <span class="price-badge">⚡ Best Value — Block of 5</span>
+          <div class="price-num"><sub>£</sub>290</div>
+          <div class="price-per">£58/session · save £35</div>
+          <h3>Block of 5</h3>
+          <p>The most popular option. Enough sessions to build real, measurable progress with your coach.</p>
+          <a href="#consult" class="btn-price">Book a Block</a>
+        </div>
+        <div class="price-card">
+          <span class="price-badge">Full Cycle — Block of 10</span>
+          <div class="price-num"><sub>£</sub>550</div>
+          <div class="price-per">£55/session · save £100</div>
+          <h3>Block of 10</h3>
+          <p>For those who are serious. A complete training cycle from programme design through to delivery.</p>
+          <a href="#consult" class="btn-price">Book a Block</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <span class="label">How it works</span>
+      <h2 class="section-title">FROM FIRST CALL<br>TO <em>FIRST SESSION.</em></h2>
+      <div class="process-row">
+        <div class="process-step">
+          <div class="step-n">01</div>
+          <h4>Free Consultation</h4>
+          <p>30 minutes with your chosen coach. Honest conversation about your goals, no commitment required.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-n">02</div>
+          <h4>Programme Design</h4>
+          <p>Your coach builds a programme around your goals, schedule, and starting point.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-n">03</div>
+          <h4>First Session</h4>
+          <p>Movement assessment and an introduction to how you'll be training together.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-n">04</div>
+          <h4>Track & Progress</h4>
+          <p>Regular reviews and programme updates to keep results coming week after week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULT FORM -->
+  <section class="consult-section" id="consult">
+    <div class="container">
+      <div class="consult-grid">
+        <div>
+          <span class="label">Book your free consultation</span>
+          <h2 class="section-title">START WITH<br>A <em>FREE</em> CHAT.</h2>
+          <p style="margin-top:16px;">No obligation. A 30-minute conversation to make sure we're the right fit and figure out the best approach for your goals.</p>
+          <p style="margin-top:14px;">Tell us what you're working towards and we'll match you with the right coach.</p>
+        </div>
+        <div>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="First name" /></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Last name" /></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" /></div>
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="07700 000 000" /></div>
+          <div class="form-group">
+            <label>Preferred Coach (optional)</label>
+            <select>
+              <option value="">No preference — match me</option>
+              <option>Marcus Williams — Strength & Conditioning</option>
+              <option>Priya Kapoor — Body Composition & Nutrition</option>
+              <option>Tom Hargreaves — Mobility & Functional Movement</option>
+              <option>Jade Thompson — HIIT & General Fitness</option>
+            </select>
+          </div>
+          <div class="form-group"><label>What are your main goals?</label><textarea placeholder="E.g. lose weight, build muscle, improve mobility, train for an event..."></textarea></div>
+          <button class="btn-submit">Request Free Consultation</button>
+          <p class="note">We'll be in touch within 24 hours to book a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">VOLT<em>A</em></div>
+          <p class="footer-desc">Hackney's independent community gym. Real training, real people, real results.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="memberships.html">Memberships</a>
+          <a href="classes.html">Classes</a>
+          <a href="personal-training.html">Personal Training</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Hours</h5>
+          <a>Mon–Fri: 6am – 10pm</a>
+          <a>Saturday: 7am – 8pm</a>
+          <a>Sunday: 8am – 6pm</a>
+        </div>
+        <div class="footer-col">
+          <h5>Find Us</h5>
+          <a>14 Mare Street</a>
+          <a>Hackney, London E8 4RP</a>
+          <a href="tel:02012345678">020 1234 5678</a>
+          <a href="mailto:hello@voltafitness.co.uk">hello@voltafitness.co.uk</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Volta Fitness Ltd. All rights reserved.</p>
+        <p>Website by <a href="https://contourdigital.co.uk">Contour Digital</a></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
